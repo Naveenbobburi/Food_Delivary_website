@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useState } from 'react'
 import './Add.css'
 import { assets } from '../../assets/assets'
 const Add = () => {
@@ -17,15 +17,18 @@ const Add = () => {
     setData(data=>({...data,[name]:value}))
   }
 
-  useEffect(()=>{
-    console.log(data)
-  }, [data])
-
-
-
+  const onSubmitHandler = async(event) => {
+    event.preventDefault();
+    const formData = new FormData();
+    formData.append("image", image);
+    formData.append("name", data.name);
+    formData.append("description", data.description);
+    formData.append("category", data.category);
+    formData.append("price", data.price);
+  }
   return (
     <div className='add'>
-      <form className='flex-col'>
+      <form className='flex-col' onSubmit={onSubmitHandler}>
         <div className="add-img-upload">
           <p>Upload Image</p>
           <label htmlFor="image">
